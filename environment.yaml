@@ -26,6 +26,7 @@ dependencies:
   - xz=5.4.2=h5eee18b_0
   - zlib=1.2.13=h5eee18b_0
   - pip:
+    - --find-links https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
     - absl-py==1.4.0
     - appdirs==1.4.4
     - bullet-safety-gym==1.4.0
