@@ -9,3 +9,8 @@ scipy >= 1.6.0
 wandb >= 0.12.14
 dsrl
 matplotlib
+gymnasium == 0.28.1
+h5py == 3.9.0
+PyYAML == 6.0.1
+bullet-safety-gym == 1.4.0
+pybullet == 3.2.5

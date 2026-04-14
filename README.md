@@ -31,11 +31,18 @@ three decoupled simple supervised objectives:
 
 ## Installation
 ``` Bash
-conda create -n env_name python=3.9
+conda create -n FISOR python=3.9
 conda activate FISOR
 git clone https://github.com/ZhengYinan-AIR/FISOR.git
 cd FISOR
 pip install -r requirements.txt
+# Optional if you want online WandB logging instead of local/offline runs.
+wandb login
+```
+
+To train FISOR on all Bullet-Safety-Gym tasks sequentially after installing dependencies, run
+``` Bash
+./run.sh
 ```
 
 ## Main results
