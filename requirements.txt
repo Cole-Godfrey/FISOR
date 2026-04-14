@@ -1,11 +1,13 @@
-numpy >= 1.20.2
+numpy == 1.25.2
 jax == 0.4.9
+jaxlib == 0.4.9
+ml-dtypes == 0.2.0
 flax == 0.5.3
 ml_collections >= 0.1.0
 tqdm >= 4.60.0
 optax == 0.1.5
 absl-py >= 0.12.0
-scipy >= 1.6.0
+scipy == 1.11.1
 wandb >= 0.12.14
 dsrl
 matplotlib
@@ -13,4 +15,6 @@ gymnasium == 0.28.1
 h5py == 3.9.0
 PyYAML == 6.0.1
 bullet-safety-gym == 1.4.0
+# On macOS arm64, install pybullet from conda-forge first:
+# conda install -c conda-forge pybullet=3.25 -y
 pybullet == 3.2.5

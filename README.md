@@ -40,6 +40,42 @@ pip install -r requirements.txt
 wandb login
 ```
 
+If you hit JAX stack errors such as `jaxlib version 0.4.30 is newer than and incompatible with jax version 0.4.9` or `module 'ml_dtypes' has no attribute 'float8_e4m3b11'`, reinstall the matching stack used by this repository:
+``` Bash
+# CPU
+pip install --upgrade --force-reinstall \
+  "numpy==1.25.2" \
+  "ml-dtypes==0.2.0" \
+  "jax==0.4.9" \
+  "jaxlib==0.4.9" \
+  "scipy==1.11.1"
+
+# Linux CUDA 12, matching the repository's reference environment
+pip install --upgrade --force-reinstall \
+  "numpy==1.25.2" \
+  "ml-dtypes==0.2.0" \
+  "jax==0.4.9" \
+  "jaxlib==0.4.9+cuda12.cudnn88" \
+  "scipy==1.11.1" \
+  -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html
+```
+
+On Linux with CUDA, the repository's reference environment uses `jax==0.4.9` with `jaxlib==0.4.9+cuda12.cudnn88` in [environment.yaml](environment.yaml), so GPU users should keep those versions aligned.
+
+If `pip` warns that an already-installed `tensorstore` conflicts with `ml-dtypes==0.2.0`, that is usually an environment contamination issue rather than a FISOR issue. FISOR saves checkpoints with `pickle` and `flax.serialization`, not `tensorstore`, so the clean fix is to remove unrelated `tensorstore`/`orbax-checkpoint` packages from the environment or use a fresh env dedicated to FISOR.
+
+On macOS Apple Silicon (`arm64`), install `pybullet` from `conda-forge` before running `pip install -r requirements.txt` because the pip source build can fail with newer Xcode toolchains:
+``` Bash
+conda create -n FISOR python=3.9
+conda activate FISOR
+git clone https://github.com/ZhengYinan-AIR/FISOR.git
+cd FISOR
+conda install -c conda-forge pybullet=3.25 -y
+pip install -r requirements.txt
+# Optional if you want online WandB logging instead of local/offline runs.
+wandb login
+```
+
 To train FISOR on all Bullet-Safety-Gym tasks sequentially after installing dependencies, run
 ``` Bash
 ./run.sh
