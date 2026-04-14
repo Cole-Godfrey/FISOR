@@ -42,7 +42,6 @@ dependencies:
     - contourpy==1.1.0
     - cycler==0.11.0
     - decorator==5.1.1
-    - dm-control==1.0.14
     - dm-env==1.6
     - dm-tree==0.1.8
     - docker-pycreds==0.4.0
@@ -77,7 +76,7 @@ dependencies:
     - ml-collections==0.1.1
     - ml-dtypes==0.2.0
     - msgpack==1.0.5
-    - mujoco==2.3.7
+    - mujoco==2.3.0
     - nest-asyncio==1.5.7
     - numba==0.58.1
     - numpy==1.25.2

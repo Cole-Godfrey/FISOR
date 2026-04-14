@@ -29,7 +29,7 @@ three decoupled simple supervised objectives:
 | [master](https://github.com/ZhengYinan-AIR/FISOR) 	| FISOR implementation for ``Point Robot``, ``Safety-Gymnasium`` and ``Bullet-Safety-Gym``; data quantity experiment; feasible region visualization. |
 | [metadrive_imitation](https://github.com/ZhengYinan-AIR/FISOR/tree/metadrive_imitation) 	| FISOR implementation for ``MetaDrive``; data quantity experiment; imitation learning experiment. 	|
 
-The installation steps below target the `master` branch environment and intentionally exclude MetaDrive-specific dependencies.
+The installation steps below target the `master` branch environment and intentionally exclude MetaDrive-specific dependencies. They also avoid `dm-control`, because `master` uses `safety-gymnasium` and that stack requires `mujoco==2.3.0`.
 
 ## Installation
 ``` Bash
