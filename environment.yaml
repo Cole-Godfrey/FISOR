@@ -74,7 +74,6 @@ dependencies:
     - markdown-it-py==3.0.0
     - matplotlib==3.7.2
     - mdurl==0.1.2
-    - metadrive-simulator==0.2.6.0
     - ml-collections==0.1.1
     - ml-dtypes==0.2.0
     - msgpack==1.0.5
